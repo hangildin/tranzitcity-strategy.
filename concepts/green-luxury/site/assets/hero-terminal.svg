@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 950" role="img" aria-labelledby="t d">
+<title id="t">Промышленный терминал нефтепродуктов</title><desc id="d">Концептуальная иллюстрация резервуаров, трубопроводов и железнодорожных цистерн. Не изображает конкретный объект IRBIS.</desc>
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071e1b"/><stop offset=".48" stop-color="#25473f"/><stop offset=".72" stop-color="#bd8051"/><stop offset="1" stop-color="#e2b47a"/></linearGradient>
+ <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#263d35"/><stop offset="1" stop-color="#081b17"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#526b65"/><stop offset=".2" stop-color="#d0d5c9"/><stop offset=".48" stop-color="#71857d"/><stop offset=".72" stop-color="#e0dfd0"/><stop offset="1" stop-color="#536962"/></linearGradient>
+ <linearGradient id="tank" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c5cfc2"/><stop offset=".18" stop-color="#657d73"/><stop offset=".5" stop-color="#d8d9c9"/><stop offset="1" stop-color="#465d54"/></linearGradient>
+ <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9d79b" stop-opacity=".8"/><stop offset="1" stop-color="#f9d79b" stop-opacity="0"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="30"/></filter>
+ <pattern id="grid" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M70 0H0V70" fill="none" stroke="#d6e4d7" stroke-opacity=".06"/></pattern>
+</defs>
+<rect width="1800" height="950" fill="url(#sky)"/>
+<circle cx="850" cy="500" r="220" fill="#f3bd7a" opacity=".22" filter="url(#blur)"/>
+<path d="M0 530 Q250 410 470 510T930 480T1400 450T1800 470V950H0Z" fill="#102c25" opacity=".65"/>
+<path d="M0 675H1800V950H0Z" fill="url(#ground)"/>
+<path d="M0 690H1800M0 760H1800M0 830H1800" stroke="#9eaa98" stroke-opacity=".15" stroke-width="2"/>
+<rect width="1800" height="950" fill="url(#grid)"/>
+<!-- distant refinery -->
+<g opacity=".72" stroke="#243e35" stroke-width="10" fill="none">
+ <path d="M450 680V410h48v270M475 410V260h20v150M550 680V350h62v330M581 350V210h18v140M670 680V455h45v225M692 455V315h20v140"/>
+ <path d="M420 450H760V485H420M500 390H810M530 325H760M580 280H835"/>
+ <path d="M430 520h-70v70h70M710 500h95v80h-95"/>
+</g>
+<g fill="#e9b46b"><circle cx="485" cy="270" r="8"/><circle cx="590" cy="220" r="7"/><circle cx="702" cy="325" r="6"/></g>
+<!-- tanks -->
+<g>
+ <g transform="translate(880 235)"><ellipse cx="180" cy="40" rx="180" ry="38" fill="#e0e1d3"/><path d="M0 40V405Q180 470 360 405V40" fill="url(#tank)" stroke="#d3d9cc" stroke-width="5"/><ellipse cx="180" cy="405" rx="180" ry="38" fill="#4a6259"/><ellipse cx="180" cy="40" rx="180" ry="38" fill="#cbd2c5" stroke="#f1eee0" stroke-width="6"/><path d="M28 52V410M332 52V410" stroke="#e9e9d8" stroke-opacity=".4" stroke-width="8"/><path d="M20 95H340M20 350H340" stroke="#304b40" stroke-opacity=".5" stroke-width="5"/><path d="M40 38V12H320V38" fill="none" stroke="#e7e5d8" stroke-width="7"/><path d="M300 10l45 -30" stroke="#d9e1d3" stroke-width="7"/><g stroke="#d9e1d3" stroke-width="6" fill="none"><path d="M350 70h38v300h-38"/><path d="M350 110h38M350 150h38M350 190h38M350 230h38M350 270h38M350 310h38M350 350h38"/></g></g>
+ <g transform="translate(1335 95) scale(.8)"><ellipse cx="180" cy="40" rx="180" ry="38" fill="#e0e1d3"/><path d="M0 40V405Q180 470 360 405V40" fill="url(#steel)" stroke="#d3d9cc" stroke-width="5"/><ellipse cx="180" cy="405" rx="180" ry="38" fill="#4a6259"/><ellipse cx="180" cy="40" rx="180" ry="38" fill="#d5d9cd" stroke="#f1eee0" stroke-width="6"/><path d="M28 52V410M332 52V410" stroke="#fff" stroke-opacity=".35" stroke-width="8"/><path d="M20 95H340M20 350H340" stroke="#304b40" stroke-opacity=".5" stroke-width="5"/><path d="M40 38V12H320V38" fill="none" stroke="#e7e5d8" stroke-width="7"/></g>
+ <g transform="translate(640 430) scale(.58)"><ellipse cx="180" cy="40" rx="180" ry="38" fill="#dfe4d8"/><path d="M0 40V405Q180 470 360 405V40" fill="url(#steel)" stroke="#d3d9cc" stroke-width="5"/><ellipse cx="180" cy="405" rx="180" ry="38" fill="#4a6259"/><ellipse cx="180" cy="40" rx="180" ry="38" fill="#d5d9cd" stroke="#f1eee0" stroke-width="6"/></g>
+</g>
+<!-- pipe racks -->
+<g fill="none" stroke-linecap="square">
+ <path d="M0 625H1800M0 660H1800M760 610V540H1800M720 580H1800" stroke="#172e27" stroke-width="24"/>
+ <path d="M0 618H1800M0 653H1800M760 603V533H1800M720 573H1800" stroke="url(#steel)" stroke-width="9"/>
+ <path d="M820 580V700M1000 580V700M1180 580V700M1360 580V700M1540 580V700M1720 580V700" stroke="#344c42" stroke-width="12"/>
+ <path d="M820 580V700M1000 580V700M1180 580V700M1360 580V700M1540 580V700M1720 580V700" stroke="#8c9a8b" stroke-width="3"/>
+</g>
+<!-- rail wagons -->
+<g transform="translate(130 720)">
+ <path d="M0 105H1640" stroke="#a8b1a2" stroke-width="5"/>
+ <g transform="translate(0 0)">
+  <g fill="url(#steel)" stroke="#d4d8ca" stroke-width="4"><rect x="0" y="24" width="330" height="100" rx="42"/><ellipse cx="42" cy="74" rx="32" ry="48" fill="#71847a"/><ellipse cx="288" cy="74" rx="32" ry="48" fill="#9ca99b"/></g><path d="M30 74H300M90 25V124M245 25V124" stroke="#40574e" stroke-width="5"/><path d="M25 124v22m280-22v22" stroke="#263b33" stroke-width="9"/><circle cx="65" cy="147" r="17" fill="#111e19" stroke="#8a9689" stroke-width="6"/><circle cx="270" cy="147" r="17" fill="#111e19" stroke="#8a9689" stroke-width="6"/>
+ </g>
+ <g transform="translate(360 0)"><g fill="url(#steel)" stroke="#d4d8ca" stroke-width="4"><rect x="0" y="24" width="330" height="100" rx="42"/><ellipse cx="42" cy="74" rx="32" ry="48" fill="#71847a"/><ellipse cx="288" cy="74" rx="32" ry="48" fill="#9ca99b"/></g><path d="M30 74H300M90 25V124M245 25V124" stroke="#40574e" stroke-width="5"/><path d="M25 124v22m280-22v22" stroke="#263b33" stroke-width="9"/><circle cx="65" cy="147" r="17" fill="#111e19" stroke="#8a9689" stroke-width="6"/><circle cx="270" cy="147" r="17" fill="#111e19" stroke="#8a9689" stroke-width="6"/></g>
+ <g transform="translate(720 0)"><g fill="url(#steel)" stroke="#d4d8ca" stroke-width="4"><rect x="0" y="24" width="330" height="100" rx="42"/><ellipse cx="42" cy="74" rx="32" ry="48" fill="#71847a"/><ellipse cx="288" cy="74" rx="32" ry="48" fill="#9ca99b"/></g><path d="M30 74H300M90 25V124M245 25V124" stroke="#40574e" stroke-width="5"/><path d="M25 124v22m280-22v22" stroke="#263b33" stroke-width="9"/><circle cx="65" cy="147" r="17" fill="#111e19" stroke="#8a9689" stroke-width="6"/><circle cx="270" cy="147" r="17" fill="#111e19" stroke="#8a9689" stroke-width="6"/></g>
+ <g transform="translate(1080 0)"><g fill="url(#steel)" stroke="#d4d8ca" stroke-width="4"><rect x="0" y="24" width="330" height="100" rx="42"/><ellipse cx="42" cy="74" rx="32" ry="48" fill="#71847a"/><ellipse cx="288" cy="74" rx="32" ry="48" fill="#9ca99b"/></g><path d="M30 74H300M90 25V124M245 25V124" stroke="#40574e" stroke-width="5"/><path d="M25 124v22m280-22v22" stroke="#263b33" stroke-width="9"/><circle cx="65" cy="147" r="17" fill="#111e19" stroke="#8a9689" stroke-width="6"/><circle cx="270" cy="147" r="17" fill="#111e19" stroke="#8a9689" stroke-width="6"/></g>
+</g>
+<!-- wet ground reflections and lighting -->
+<path d="M0 885Q400 830 800 900T1800 880V950H0Z" fill="#071511" opacity=".65"/>
+<g fill="#f4c27b"><circle cx="1220" cy="545" r="8"/><circle cx="1510" cy="410" r="7"/><circle cx="1660" cy="520" r="6"/><circle cx="880" cy="650" r="6"/></g>
+<g fill="url(#glow)" opacity=".55"><path d="M1210 550l-45 200h90z"/><path d="M1500 415l-45 230h90z"/><path d="M1655 525l-40 180h80z"/></g>
+<g stroke="#e2b578" stroke-width="5" opacity=".8"><path d="M1210 540v-90m-15 0h30M1500 405v-90m-15 0h30M1655 515v-80m-15 0h30"/></g>
+<rect width="1800" height="950" fill="none" stroke="#b8d2ba" stroke-opacity=".16" stroke-width="2"/>
+</svg>

@@ -2,3 +2,43 @@
 @media(max-width:1100px){.head{gap:20px}.nav{gap:14px}.nav a{font-size:10px}.login{display:none}.catalog-grid{grid-template-columns:1fr}.catalog-item{grid-template-columns:150px 1fr 30px}.digital-layout{gap:45px}.routes{gap:45px}}
 @media(max-width:760px){.wrap{width:calc(100% - 34px)}.utility{font-size:7px}.utility .wrap span:last-child{display:none}.head{height:70px;gap:12px}.brand img{width:65px}.brand-divider{height:30px}.brand-copy{font-size:10px}.brand-copy small{font-size:6px}.nav{display:none;position:absolute;top:70px;left:0;right:0;padding:12px 20px 20px;background:#fff;box-shadow:0 15px 25px #0b30221a}.nav.open{display:flex;flex-direction:column;align-items:stretch;gap:0}.nav a{padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.head-actions{margin-left:auto}.login,.head-cta{display:none}.menu{display:block}.hero{height:auto;min-height:650px}.hero-image{background-position:61% center}.hero-overlay{background:linear-gradient(90deg,rgba(6,31,23,.93),rgba(6,31,23,.55)),linear-gradient(0deg,rgba(6,31,23,.4),transparent)}.hero-inner{min-height:650px;align-items:center}.hero-content{padding:0 0 32px}.hero h1{font-size:clamp(45px,11vw,62px);margin:22px 0}.hero-content>p{font-size:15px;max-width:400px}.hero-buttons{flex-direction:column;align-items:stretch;max-width:340px}.btn{min-height:56px;font-size:13px}.hero-side-note{display:none}.hero-index{font-size:7px}.quick-request{padding-bottom:30px}.quick-card{padding:20px 17px 15px}.quick-heading{display:block}.quick-heading h2{font-size:19px;margin:7px 0}.quick-heading p{margin:0;font-size:11px}.request-form{grid-template-columns:1fr 1fr}.request-form label:nth-child(3){grid-column:1/-1}.request-form .btn{grid-column:1/-1;width:100%}.request-form input,.request-form select{height:50px;font-size:15px}.form-foot{display:flex;flex-direction:column;gap:5px;font-size:9px}.routes{grid-template-columns:1fr;gap:25px;padding-top:40px;padding-bottom:50px}.routes-intro h2{font-size:34px}.route{padding:19px 0}.route-main b{font-size:15px}.route-main small{font-size:10px}.catalog{padding:48px 0}.catalog-head h2{font-size:34px}.catalog-item{grid-template-columns:102px 1fr 18px;gap:12px;min-height:125px}.product-photo{height:100px}.product-photo span{font-size:34px}.catalog-info h3{font-size:13px}.catalog-info small{font-size:7px}.catalog-info>span{font-size:9px}.digital{padding:50px 0}.digital-layout{grid-template-columns:1fr;gap:28px}.digital-copy h2{font-size:37px}.process{padding-top:50px;padding-bottom:50px}.process-title h2{font-size:34px}.process-track{grid-template-columns:1fr;gap:12px;margin-top:25px}.process-track>div{grid-template-columns:40px 1fr}.process-track>i{transform:rotate(90deg);text-align:left;margin-left:12px}.footer-top{align-items:flex-start;flex-direction:column}.footer-nav{gap:13px}.footer-bottom{flex-direction:column;gap:7px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Readability correction: no micro typography */
+body{font-size:17px;line-height:1.65}
+.utility{font-size:11px;letter-spacing:.12em}
+.brand-copy{font-size:15px}.brand-copy small{font-size:10px;letter-spacing:.09em}
+.nav a{font-size:14px}.login{font-size:13px}.head-cta{font-size:13px;padding:16px 21px}
+.eyebrow,.section-kicker{font-size:11px;letter-spacing:.13em}
+.hero-content>p{font-size:20px;line-height:1.55}
+.btn{font-size:15px;min-height:62px;padding:0 26px}
+.quick-overline{font-size:10px}.quick-heading h2{font-size:24px}.quick-heading p{font-size:14px}
+.request-form label{font-size:13px}.request-form input,.request-form select{font-size:15px;height:54px}
+.btn-green{font-size:14px;min-height:54px}.form-foot{font-size:11px}
+.routes-intro h2,.catalog-head h2,.process-title h2{font-size:clamp(38px,4.2vw,54px)}
+.route{padding:27px 8px}.route-no{font-size:12px}.route-main b{font-size:20px}.route-main small{font-size:14px;line-height:1.5}.route-arrow{width:36px;height:36px;font-size:17px}
+.catalog-item{grid-template-columns:150px 1fr 28px;min-height:174px;padding:14px}
+.product-photo{height:144px}.product-photo span{font-size:48px}
+.catalog-info small{font-size:10px}.catalog-info h3{font-size:19px}.catalog-info>span{font-size:13px;line-height:1.4}
+.catalog-arrow{font-size:22px}.catalog-note,.process-note{font-size:12px;line-height:1.6}
+.digital-copy h2{font-size:clamp(42px,4.4vw,58px)}.digital-copy p{font-size:16px;line-height:1.75}
+.digital-modules a{padding:23px 0}.digital-modules a>span{font-size:12px}.digital-modules b{font-size:17px}.digital-modules small{font-size:13px;line-height:1.5}
+.process-track b{font-size:16px}.process-track small{font-size:13px;line-height:1.4}
+.footer-brand{font-size:14px}.footer-brand small{font-size:10px}.footer-nav{font-size:12px}.footer-bottom{font-size:11px}
+@media(max-width:760px){
+ body{font-size:16px;line-height:1.6}.utility{font-size:9px}
+ .brand-copy{font-size:12px}.brand-copy small{font-size:8px}.nav a{font-size:16px}
+ .hero{min-height:620px}.hero h1{font-size:clamp(48px,12vw,66px);line-height:.99}
+ .hero-content>p{font-size:17px;line-height:1.6}.eyebrow,.section-kicker{font-size:10px}
+ .btn{font-size:15px;min-height:60px;width:auto}.hero-buttons .btn{width:100%}
+ .quick-heading h2{font-size:23px}.quick-heading p{font-size:14px;line-height:1.55}
+ .request-form label{font-size:12px}.request-form input,.request-form select{height:54px;font-size:16px}
+ .btn-green{width:100%;font-size:15px}.form-foot{font-size:11px;line-height:1.5}
+ .routes-intro h2{font-size:38px}.route{padding:22px 0;grid-template-columns:32px 1fr 36px}
+ .route-main b{font-size:18px}.route-main small{font-size:13px}
+ .catalog-head h2{font-size:36px}.catalog-item{grid-template-columns:112px 1fr 20px;min-height:138px;padding:10px;gap:12px}
+ .product-photo{height:116px}.product-photo span{font-size:38px}
+ .catalog-info small{font-size:9px;line-height:1.4}.catalog-info h3{font-size:16px;line-height:1.25}.catalog-info>span{font-size:12px}
+ .digital-copy h2{font-size:40px}.digital-copy p{font-size:15px}.digital-modules b{font-size:15px}.digital-modules small{font-size:12px}
+ .process-title h2{font-size:36px}.process-track b{font-size:15px}.process-track small{font-size:12px}
+ .footer-nav{font-size:12px}.footer-bottom{font-size:10px}
+}

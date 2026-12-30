@@ -15,7 +15,7 @@ jobs:
         run: |
           git switch -c release/transit-r2-20261230
           python3 - <<'PY'
-          import base64,hashlib,lzma,json,pathlib,shutil
+          import base64,hashlib,lzma,json,pathlib
           parts=[pathlib.Path('.github/transit-r2.part'+str(i)) for i in range(1,7)]
           payload=base64.b64decode(''.join(p.read_text().strip() for p in parts),validate=True)
           assert hashlib.sha256(payload).hexdigest()=='210f63d5adea482df5fe760a5b884c7fd9e07f4d31a28ceebc48f5fc5d19399a','Reviewed payload checksum mismatch'
@@ -26,15 +26,11 @@ jobs:
             assert name.startswith('concepts/green-luxury/site/') or name=='.github/transit_browser_test.py'
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_bytes(content.encode('utf-8'))
-          shutil.copyfile('.github/transit-r2.qa.yml','.github/workflows/transit-ui-qa.yml')
-          for path in parts: path.unlink()
-          pathlib.Path('.github/transit-r2.qa.yml').unlink()
-          pathlib.Path('.github/workflows/transit-apply-r2.yml').unlink()
-          print('Verified and materialized',len(files),'scoped source files')
+          print('Verified and materialized',len(files),'scoped source files; workflow files unchanged')
           PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A -- concepts/green-luxury/site .github
+          git add -- concepts/green-luxury/site .github/transit_browser_test.py
           git diff --cached --stat
           git commit -m 'Release R2: redesigned client website and browser verification'
           git push origin HEAD:refs/heads/release/transit-r2-20261230

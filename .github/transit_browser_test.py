@@ -41,7 +41,7 @@ with sync_playwright() as pw:
      if engine=='chromium' and w in [390,1440]:
       try:
        page.add_script_tag(path='node_modules/axe-core/axe.min.js')
-       ax=page.evaluate("async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}});return r.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))}")
+       ax=page.evaluate("async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return r.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))}")
        REPORT['accessibility'].append({'page':name,'width':w,'violations':ax})
       except Exception as e:REPORT['accessibility'].append({'page':name,'width':w,'error':str(e)})
     except Exception as e:row['error']=str(e)
@@ -100,4 +100,4 @@ for r in REPORT['links']:
 REPORT['badInternalLinks']=bad
 REPORT['summary']={'pages':len(FILES),'renderings':len(REPORT['matrix']),'functionalChecks':len(REPORT['functional']),'functionalPassed':sum(x['passed'] for x in REPORT['functional']),'renderFailures':sum(bool(x.get('error') or x.get('overflow') or x.get('brokenImages') or x.get('errors') or x.get('smallText')) for x in REPORT['matrix']),'sourceParity':all(x['same'] for x in REPORT['sourceParity']),'brokenLinks':len(bad),'axeViolations':sum(len(x.get('violations',[])) for x in REPORT['accessibility'])}
 save();print(json.dumps(REPORT['summary'],ensure_ascii=False,indent=2))
-if REPORT['summary']['renderFailures'] or REPORT['summary']['functionalPassed']!=REPORT['summary']['functionalChecks'] or bad or not REPORT['summary']['sourceParity']:raise SystemExit(1)
+if REPORT['summary']['renderFailures'] or REPORT['summary']['functionalPassed']!=REPORT['summary']['functionalChecks'] or bad or REPORT['summary']['axeViolations'] or not REPORT['summary']['sourceParity']:raise SystemExit(1)

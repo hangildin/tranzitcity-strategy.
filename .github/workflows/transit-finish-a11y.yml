@@ -1,0 +1,46 @@
+name: Correct TransitCity R2 accessible names
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/transit-finish-a11y.yml']
+permissions:
+  contents: write
+jobs:
+  scoped-fix:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply exact reviewed accessibility correction
+        run: |
+          git switch -c release/transit-r2-a11y-20261230
+          python3 - <<'PY'
+          import pathlib,json,hashlib
+          root=pathlib.Path('concepts/green-luxury/site')
+          files=list(root.glob('*.html'))
+          assert len(files)==11
+          old='aria-label="IRBIS ТранзитСити — главная"'
+          new='aria-label="IRBIS ТранзитСити Оптовое направление — главная"'
+          for p in files:
+            text=p.read_text()
+            assert text.count(old)==1,p.name
+            p.write_text(text.replace(old,new))
+          script=pathlib.Path('.github/transit_browser_test.py')
+          text=script.read_text()
+          old_tags="values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']"
+          new_tags="values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']"
+          assert text.count(old_tags)==1
+          text=text.replace(old_tags,new_tags)
+          text=text.replace("or bad or not REPORT['summary']['sourceParity']:","or bad or REPORT['summary']['axeViolations'] or not REPORT['summary']['sourceParity']:")
+          script.write_text(text)
+          manifest=root/'release-r2.json'
+          d=json.loads(manifest.read_text())
+          for p in files:d['files'][p.name]=hashlib.sha256(p.read_bytes()).hexdigest()
+          manifest.write_text(json.dumps(d,ensure_ascii=False,indent=2))
+          print('Updated accessible names on 11 pages and expanded automated accessibility criteria')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- concepts/green-luxury/site .github/transit_browser_test.py
+          git commit -m 'Fix brand label-in-name and enforce WCAG 2.1 A automated checks'
+          git push origin HEAD:refs/heads/release/transit-r2-a11y-20261230
